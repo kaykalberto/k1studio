@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Desenho de uma página de site em construção">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17230F"/><stop offset="1" stop-color="#0C0F0A"/></linearGradient>
+<radialGradient id="gl" cx="0.2" cy="0.15" r="0.7"><stop offset="0" stop-color="#F1FF0A" stop-opacity="0.22"/><stop offset="1" stop-color="#F1FF0A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<rect width="600" height="600" fill="url(#gl)"/>
+<g stroke="#F1FF0A" stroke-opacity="0.10" stroke-width="1">
+<path d="M60 0V600M120 0V600M180 0V600M240 0V600M300 0V600M360 0V600M420 0V600M480 0V600M540 0V600"/>
+<path d="M0 60H600M0 120H600M0 180H600M0 240H600M0 300H600M0 360H600M0 420H600M0 480H600M0 540H600"/>
+</g>
+<rect x="70" y="90" width="460" height="420" rx="22" fill="#0C0F0A" stroke="#F1FF0A" stroke-opacity="0.55" stroke-width="2"/>
+<rect x="70" y="90" width="460" height="52" rx="22" fill="#F1FF0A" fill-opacity="0.12"/>
+<circle cx="100" cy="116" r="6" fill="#F1FF0A"/><circle cx="122" cy="116" r="6" fill="#F1FF0A" fill-opacity="0.5"/><circle cx="144" cy="116" r="6" fill="#F1FF0A" fill-opacity="0.25"/>
+<rect x="100" y="176" width="240" height="26" rx="6" fill="#F1FF0A"/>
+<rect x="100" y="216" width="330" height="12" rx="6" fill="#F2F3EE" fill-opacity="0.35"/>
+<rect x="100" y="240" width="270" height="12" rx="6" fill="#F2F3EE" fill-opacity="0.2"/>
+<rect x="100" y="286" width="120" height="40" rx="20" fill="#F1FF0A"/>
+<rect x="100" y="360" width="190" height="120" rx="14" fill="#F1FF0A" fill-opacity="0.14" stroke="#F1FF0A" stroke-opacity="0.4" stroke-width="2"/>
+<rect x="310" y="360" width="190" height="120" rx="14" fill="#F1FF0A" fill-opacity="0.07" stroke="#F1FF0A" stroke-opacity="0.25" stroke-width="2"/>
+<path d="M120 440l30-34 26 26 22-20 30 28" fill="none" stroke="#F1FF0A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="330" y="392" width="120" height="10" rx="5" fill="#F2F3EE" fill-opacity="0.3"/>
+<rect x="330" y="414" width="90" height="10" rx="5" fill="#F2F3EE" fill-opacity="0.18"/>
+<rect x="330" y="436" width="140" height="10" rx="5" fill="#F2F3EE" fill-opacity="0.18"/>
+</svg>

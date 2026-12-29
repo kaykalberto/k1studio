@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 880" width="800" height="880" role="img" aria-label="Espaço reservado para a logo da K1 Studio">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14170F"/><stop offset="1" stop-color="#0C0F0A"/></linearGradient>
+<radialGradient id="gl" cx="0.72" cy="0.22" r="0.62"><stop offset="0" stop-color="#F1FF0A" stop-opacity="0.20"/><stop offset="1" stop-color="#F1FF0A" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="800" height="880" fill="url(#bg)"/>
+<rect width="800" height="880" fill="url(#gl)"/>
+<g stroke="#F1FF0A" stroke-opacity="0.08" stroke-width="1">
+<path d="M80 0V880M160 0V880M240 0V880M320 0V880M400 0V880M480 0V880M560 0V880M640 0V880M720 0V880"/>
+<path d="M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800M0 480H800M0 560H800M0 640H800M0 720H800M0 800H800"/>
+</g>
+<rect x="110" y="150" width="580" height="580" rx="36" fill="none" stroke="#F1FF0A" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="18 16"/>
+<text x="400" y="430" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="34" letter-spacing="2" fill="#F1FF0A">Espaço reservado</text>
+<text x="400" y="478" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="500" font-size="26" letter-spacing="1" fill="#F1FF0A" fill-opacity="0.75">para a logo da K1 Studio</text>
+</svg>
