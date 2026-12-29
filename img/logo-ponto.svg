@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="K1 Studio">
+<g fill="#F1FF0A">
+<rect x="30" y="20" width="50" height="140"/>
+<path d="M80 85L145 20V70L80 135Z"/>
+<path d="M80 95L125 140V190L80 145Z"/>
+<circle cx="170" cy="165" r="25"/>
+</g>
+</svg>
