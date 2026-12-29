@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="K1 Studio">
-<g fill="#F1FF0A">
-<path d="M30 20H80V150H55A25 25 0 0 1 30 125Z"/>
-<path d="M80 100H185V125A25 25 0 0 1 160 150H80Z"/>
-<path d="M80 90L185 20V70L80 140Z"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 210" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0h95v140H40a40 40 0 0 1-40-40z"/><path d="M95 80 182 0l68 60-80 80z"/><path d="M0 140h250v30a40 40 0 0 1-40 40H0z"/></g></svg>
