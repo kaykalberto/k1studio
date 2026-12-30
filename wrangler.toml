@@ -1,3 +1,4 @@
 name = "k1studio-proxy"
 main = "worker.js"
 compatibility_date = "2026-12-30"
+# deploy trigger 2026-12-30
