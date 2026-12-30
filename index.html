@@ -3,331 +3,908 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K1 Studio · Vídeos, flyers e posts com IA</title>
-<meta name="description" content="A K1 Studio conecta mais de 20 IAs para criar vídeos, flyers e posts, analisar concorrentes e ver o que mais viraliza.">
+<title>K1 Studio · Painel de vídeos com IA</title>
+<meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0A0A0A">
-<meta property="og:title" content="K1 Studio · Vídeos, flyers e posts com IA">
-<meta property="og:description" content="Mais de 20 IAs conectadas para vídeos, flyers, posts, análise de concorrentes e tendências.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="img/og.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230A0A0A'/%3E%3Cg%20transform='translate(8%208.7)%20scale(0.1277)'%3E%3Cg%20fill=%22%23F1FF0A%22%3E%3Cpath%20d=%22M0%200%20H146%20V227%20H67%20A90%2090%200%200%201%200%20140%20Z%22/%3E%3Cpath%20d=%22M295%200%20L376%2094%20L245%20227%20H65%20Z%22/%3E%3Cpath%20d=%22M0%20227%20H365%20V362%20H215%20Q170%20332%20140%20297%20V362%20H0%20Z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <style>
-:root{
-  --bg:#0A0A0A; --surface:#121212; --surface2:#171717; --line:#262626;
-  --text:#F2F2F2; --muted:#9C9C9C; --neon:#F1FF0A; --neon-ink:#0A0A0A;
-  --radius:18px;
-}
+:root{--bg:#0A0A0A;--surface:#121212;--surface2:#171717;--line:#262626;--text:#F2F2F2;--muted:#9C9C9C;--neon:#F1FF0A;--neon-ink:#0A0A0A;--ok:#3ddc84;--err:#ff5c5c;--radius:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
-h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08}
-h2{font-size:clamp(26px,4vw,40px);font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--neon)}
+label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:12px}
+label>*{margin-top:6px}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1}
 p{margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
 
-.nav{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav-in{display:flex;align-items:center;gap:16px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:14px}
-.brand svg{height:34px;width:auto;display:block}
-.nav-links{display:none;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.nav-cta{margin-left:auto;display:inline-flex;align-items:center;gap:8px;background:var(--neon);color:var(--neon-ink);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800}
-@media(min-width:820px){.nav-links{display:flex}.nav-cta{margin-left:0}}
+.top{position:sticky;top:0;z-index:40;background:rgba(10,10,10,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.brand svg{height:32px;width:auto}
+.brand em{font-style:normal;color:var(--neon);letter-spacing:.08em}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.keys-status{display:flex;gap:6px;flex-wrap:wrap}
+.keydot{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.keydot.on{border-color:var(--neon);color:var(--neon)}
+.keydot.off{border-color:#3a2a2a;color:#c98b8b}
 
-.hero{position:relative;overflow:hidden;padding:44px 0 30px}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:520px;background:radial-gradient(60% 60% at 70% 30%,rgba(241,255,10,.16),transparent 70%);pointer-events:none}
-.hero-in{position:relative;display:grid;gap:28px}
-@media(min-width:900px){.hero-in{grid-template-columns:1.05fr .95fr;align-items:center;gap:40px}}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
-.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;margin:14px 0 12px}
-.hero h1 em{font-style:normal;color:var(--neon)}
-.lead{color:var(--muted);font-size:16px;max-width:46ch}
-.picker{margin:22px 0 18px}
-.picker-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .2s,color .2s}
-.chip[aria-pressed="true"]{border-color:var(--neon);color:var(--neon);box-shadow:0 0 0 1px rgba(241,255,10,.35) inset}
-.hero-price{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.hero-price .from{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.hero-price strong{font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--neon)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font-weight:700;font-size:14px;cursor:pointer;border:1px solid transparent;transition:transform .15s ease,background .15s ease}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:11px 18px;font-weight:800;font-size:13px;border:1px solid transparent;transition:transform .15s,background .15s;white-space:nowrap}
 .btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .btn.primary{background:var(--neon);color:var(--neon-ink)}
-.btn.primary:hover{background:#f7ff4d}
+.btn.primary:hover:not(:disabled){background:#f7ff4d}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--text)}
 .btn.ghost:hover{border-color:#3a3a3a}
+.btn.sm{padding:8px 12px;font-size:12px}
 
-.hero-art{position:relative;display:grid;place-items:center;min-height:340px;perspective:1000px}
-.hero-art .glow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(241,255,10,.26),transparent 62%);filter:blur(10px)}
-.phone{position:relative;width:min(62%,250px);aspect-ratio:9/19;border-radius:34px;border:1px solid #2e2e2e;background:linear-gradient(160deg,#161616,#0b0b0b);box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 6px #0d0d0d inset;transform:rotateY(-18deg) rotateX(6deg);animation:float3d 7s ease-in-out infinite;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px}
-.phone svg{width:58%;height:auto}
-.phone .bar{width:70%;height:8px;border-radius:99px;background:#1f1f1f}
-.phone .bar.n{background:var(--neon);width:46%}
-.phone .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:64px;height:16px;border-radius:99px;background:#050505}
-@keyframes float3d{0%,100%{transform:rotateY(-18deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(-12deg) rotateX(3deg) translateY(-14px)}}
-.hero-tag{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);background:rgba(10,10,10,.82);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--muted);white-space:nowrap}
-@media(prefers-reduced-motion:reduce){.phone{animation:none}}
+main{padding:26px 0 60px}
+.hero{margin-bottom:20px}
+.hero h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--neon)}
+.hero p{color:var(--muted);font-size:14px;margin-top:8px;max-width:70ch}
 
-.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
-.trust-in{display:grid;gap:18px;padding:22px 20px}
-@media(min-width:760px){.trust-in{grid-template-columns:repeat(4,1fr);gap:24px}}
-.trust b{display:block;font-size:14px}
-.trust span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px;margin-bottom:16px}
+.stage{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-bottom:16px}
+.stage-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.num{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--neon);color:var(--neon-ink);font-weight:800;font-size:13px;padding:0 6px}
+.stage-head h2{font-size:19px}
+.stage-head .tag{margin-left:auto;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.row{display:grid;gap:12px;align-items:end}
+@media(min-width:720px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}.row.c4{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.row .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.status{font-size:12px;margin-top:10px;color:var(--muted);min-height:16px}
+.status.err{color:var(--err)}
+.status.ok{color:var(--ok)}
 
-section{padding:56px 0}
-.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:22px}
-.sec-head p{color:var(--muted);font-size:14px;max-width:52ch}
+.cenas{display:grid;gap:10px;margin-top:12px}
+.cena{border:1px solid var(--line);border-radius:14px;background:var(--surface2);padding:12px;display:grid;gap:8px}
+@media(min-width:760px){.cena{grid-template-columns:70px 1fr}}
+.cena .thumb{width:70px;height:70px;border-radius:10px;background:#0d0d0d;border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;font-size:11px;color:var(--muted)}
+.cena .thumb img{width:100%;height:100%;object-fit:cover}
+.cena .flds{display:grid;gap:8px}
+.cena .mini{display:flex;gap:8px;align-items:center}
+.cena .mini input{width:90px}
+.cena .btns{display:flex;gap:6px;flex-wrap:wrap}
 
-.cat-grid{display:grid;gap:14px}
-@media(min-width:700px){.cat-grid{grid-template-columns:repeat(3,1fr)}}
-.cat{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:18px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#151515,#0d0d0d);cursor:pointer;text-align:left;transition:transform .25s ease,border-color .25s ease}
-.cat:hover{border-color:var(--neon);transform:translateY(-4px)}
-.cat b{font-size:19px}
-.cat span{font-size:13px;color:var(--muted);margin-top:4px}
-.cat i{position:absolute;top:16px;right:16px;width:9px;height:9px;border-radius:50%;background:var(--neon);box-shadow:0 0 12px var(--neon)}
+.imgs{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-top:12px}
+.imgs figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.imgs img{aspect-ratio:9/16;object-fit:cover;width:100%}
+.imgs figcaption{padding:8px;font-size:11px;color:var(--muted);display:flex;gap:6px;justify-content:space-between;align-items:center}
 
-.feat-grid{display:grid;gap:16px}
-@media(min-width:760px){.feat-grid{grid-template-columns:repeat(3,1fr)}}
-.feat{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface);display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;transform-style:preserve-3d}
-.feat:hover{border-color:var(--neon);box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.feat .ph{aspect-ratio:4/3;background:#0d0d0d;overflow:hidden;display:grid;place-items:center}
-.feat .ph svg{width:46%;height:auto}
-.feat .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.feat h3{font-size:18px}
-.feat .sp{font-size:13px;color:var(--muted)}
-.feat .pr{font-size:22px;font-weight:800;margin-top:auto;padding-top:8px;color:var(--neon)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;z-index:60;overflow:auto}
+.modal.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);max-width:640px;width:100%;padding:20px}
+.modal-box h2{font-size:20px;margin-bottom:6px}
+.modal-box .hint{margin-bottom:14px}
+.keyrow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface2)}
+.keyrow b{font-size:13px}
+.keyrow .kh{font-size:11px;color:var(--muted);margin:2px 0 8px}
+.keyrow .kf{display:flex;gap:8px;align-items:center}
+.keyrow .kf input{flex:1}
+.keyrow .kf input.ep{font-size:12px}
+.keyrow .st{font-size:11px;margin-top:6px}
+.keyrow .st.on{color:var(--ok)}
+.keyrow .st.off{color:var(--muted)}
 
-.pinned{background:linear-gradient(180deg,#0A0A0A,#0e0e0e)}
-.pinned-in{display:grid;gap:26px}
-@media(min-width:900px){.pinned-in{grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}}
-.pinned-art{position:sticky;top:84px;align-self:start;display:grid;place-items:center;perspective:900px}
-.pinned-art .phone{width:min(70%,230px);animation:none;transform:rotateY(-14deg) rotateX(4deg)}
-.pinned-art .cap{margin-top:12px;font-size:12px;color:var(--muted);text-align:center}
-.pstep{padding:26px 0;border-bottom:1px solid var(--line);opacity:.45;transition:opacity .3s ease}
-.pstep.on{opacity:1}
-.pstep:last-child{border-bottom:0}
-.pstep span{font-size:12px;letter-spacing:.16em;color:var(--neon);font-weight:800}
-.pstep h3{font-size:22px;margin:8px 0 8px}
-.pstep p{color:var(--muted);font-size:15px;max-width:46ch}
+.pill{font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pill.on{border-color:var(--neon);color:var(--neon)}
 
-.grid{display:grid;gap:16px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.card:hover{border-color:var(--neon);box-shadow:0 24px 60px rgba(0,0,0,.6)}
-.card .bd{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card .num{font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--neon)}
-.card h3{font-size:18px}
-.card .sp{font-size:13px;color:var(--muted)}
-
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-@media(min-width:760px){.steps{grid-template-columns:repeat(4,1fr)}}
-.steps li{border:1px solid var(--line);border-radius:var(--radius);padding:18px;background:var(--surface);transition:transform .25s ease,border-color .25s ease}
-.steps li:hover{border-color:var(--neon);transform:translateY(-4px)}
-.steps li span{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--neon);color:var(--neon-ink);font-weight:800;font-size:14px}
-.steps h3{font-size:17px;margin:12px 0 6px}
-.steps p{font-size:13px;color:var(--muted)}
-
-.foot{border-top:1px solid var(--line);padding:34px 0 44px;background:var(--surface)}
-.foot-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px}
-.foot svg{height:34px;width:auto}
-.foot p{font-size:13px;color:var(--muted);margin-top:8px;max-width:40ch}
-
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+video{width:100%;max-width:420px;border-radius:14px;border:1px solid var(--line);background:#000;margin-top:12px}
+audio{width:100%;margin-top:10px}
+.foot{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:12px}
+.foot .brand{color:var(--muted)}
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="#top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 365" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0 H146 V227 H67 A90 90 0 0 1 0 140 Z"/><path d="M295 0 L376 94 L245 227 H65 Z"/><path d="M0 227 H365 V362 H215 Q170 332 140 297 V362 H0 Z"/></g></svg>
-<span>K1 Studio</span></a>
-    <nav class="nav-links">
-      <a href="#servicos">Serviços</a>
-      <a href="#como">Como funciona</a>
-      <a href="#comecar">Começar</a>
-    </nav>
-    <a class="nav-cta" href="https://wa.me/5594981776862" target="_blank" rel="noopener">WhatsApp</a>
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 365" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0 H146 V227 H67 A90 90 0 0 1 0 140 Z"/><path d="M295 0 L376 94 L245 227 H65 Z"/><path d="M0 227 H365 V362 H215 Q170 332 140 297 V362 H0 Z"/></g></svg><span>K1 Studio</span><em>Painel</em></div>
+    <div class="top-right">
+      <div class="keys-status" id="keys-status"></div>
+      <button class="btn ghost sm" id="open-keys">Chaves de API</button>
+    </div>
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow"><i></i>K1 Studio · Marketing e tecnologia</p>
-      <h1>Vídeos, flyers e posts <em>feitos com IA.</em></h1>
-      <p class="lead">A K1 Studio conecta mais de 20 IAs para criar o conteúdo da sua empresa, analisar concorrentes e ver o que mais viraliza.</p>
-      <div class="picker">
-        <p class="picker-label">O que você precisa</p>
-        <div class="chips" id="chips">
-          <button class="chip" type="button" data-i="0" aria-pressed="true">Vídeos com IA</button>
-          <button class="chip" type="button" data-i="1" aria-pressed="false">Flyers e posts</button>
-          <button class="chip" type="button" data-i="2" aria-pressed="false">Concorrentes</button>
-          <button class="chip" type="button" data-i="3" aria-pressed="false">Sites e sistemas</button>
-        </div>
-      </div>
-      <div class="hero-price">
-        <div><span class="from">no mesmo lugar</span><strong id="hero-num">+20 IAs</strong></div>
-        <a class="btn primary" id="hero-cta" href="https://wa.me/5594981776862" target="_blank" rel="noopener">Falar no WhatsApp</a>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="glow"></div>
-      <div class="phone" aria-hidden="true">
-        <span class="notch"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 365" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0 H146 V227 H67 A90 90 0 0 1 0 140 Z"/><path d="M295 0 L376 94 L245 227 H65 Z"/><path d="M0 227 H365 V362 H215 Q170 332 140 297 V362 H0 Z"/></g></svg>
+<main class="wrap">
 
-        <span class="bar n"></span>
-        <span class="bar"></span>
-        <span class="bar"></span>
-      </div>
-      <div class="hero-tag" id="hero-tag">Vídeos com IA · roteiro, voz e edição</div>
-    </div>
+  <div class="hero">
+    <h1>Gerador de vídeo com <em>IA</em></h1>
+    <p>Descreva o vídeo e cole o link do Instagram. O painel passa por roteiro, voz, imagens, efeitos, animação, vídeo, edição e junção final. As chaves ficam só neste navegador.</p>
   </div>
-</section>
 
-<section class="trust">
-  <div class="wrap trust-in">
-    <div><b>Mais de 20 IAs conectadas</b><span>Roteiro, voz, imagem, vídeo e edição no mesmo lugar.</span></div>
-    <div><b>Conteúdo pronto para publicar</b><span>Vídeos, flyers e posts com a cara da sua empresa.</span></div>
-    <div><b>Análise de concorrentes</b><span>A gente vê o que está viralizando e aponta o que publicar.</span></div>
-    <div><b>Fale direto com quem faz</b><span>Atendimento no WhatsApp, sem robô.</span></div>
-  </div>
-</section>
-
-<section id="servicos">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>O que a K1 Studio faz</h2>
-      <p>Toque num serviço para ver o que ele resolve.</p>
+  <section class="card" id="briefing">
+    <label>Descrição do vídeo
+      <textarea id="brief" rows="3" placeholder="Ex.: vídeo de 30s mostrando o iPhone 13 Pro Max, preço e condição de pagamento, tom de oferta, para Reels."></textarea>
+    </label>
+    <div class="row c4">
+      <label>Link do Instagram
+        <input id="ig" type="url" placeholder="https://www.instagram.com/reel/...">
+      </label>
+      <label>Formato
+        <select id="aspect">
+          <option value="9:16">9:16 (Reels/Shorts)</option>
+          <option value="16:9">16:9 (YouTube)</option>
+          <option value="1:1">1:1 (Feed)</option>
+        </select>
+      </label>
+      <label>Duração (s)
+        <select id="dur">
+          <option>15</option>
+          <option selected>30</option>
+          <option>45</option>
+          <option>60</option>
+        </select>
+      </label>
+      <label>Estilo
+        <select id="estilo">
+          <option>Reels dinâmico</option>
+          <option>Institucional</option>
+          <option>Oferta / promoção</option>
+          <option>Tutorial / dica</option>
+        </select>
+      </label>
     </div>
-    <div class="cat-grid" id="cat-grid"></div>
-  </div>
-</section>
+    <p class="hint">O Instagram não deixa o navegador ler a página. O link entra como referência no roteiro; se quiser o texto do post, cole a legenda junto na descrição.</p>
+  </section>
 
-<section class="pinned" id="como">
-  <div class="wrap pinned-in">
-    <div class="pinned-art">
-      <div class="phone" aria-hidden="true">
-        <span class="notch"></span>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 365" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0 H146 V227 H67 A90 90 0 0 1 0 140 Z"/><path d="M295 0 L376 94 L245 227 H65 Z"/><path d="M0 227 H365 V362 H215 Q170 332 140 297 V362 H0 Z"/></g></svg>
+  <section class="stage" id="st-roteiro">
+    <div class="stage-head"><span class="num">01</span><h2>Roteiro</h2><span class="tag">GPT-6.3 Astra · Claude Opus 5.6 · Gemini 4</span></div>
+    <div class="row c2">
+      <label>Modelo
+        <select id="m-roteiro">
+          <option value="openai:gpt-6.3-astra">GPT-6.3 Astra (OpenAI)</option>
+          <option value="anthropic:claude-opus-5-6">Claude Opus 5.6 (Anthropic)</option>
+          <option value="gemini:gemini-4">Gemini 4 (Google)</option>
+          <option value="anthropic:claude-haiku-5-5">Claude Haiku 5.5 (Anthropic)</option>
+          <option value="gemini:gemini-2.5-flash">Gemini 2.5 Flash (Google)</option>
+        </select>
+      </label>
+      <div class="act"><button class="btn primary" id="btn-roteiro">Gerar roteiro</button></div>
+    </div>
+    <p class="status" id="msg-roteiro"></p>
+    <div class="cenas" id="cenas-roteiro"></div>
+  </section>
 
-        <span class="bar n"></span>
-        <span class="bar"></span>
-      </div>
-      <p class="cap" id="pin-cap">Do roteiro ao vídeo publicado</p>
+  <section class="stage" id="st-voz">
+    <div class="stage-head"><span class="num">02</span><h2>Voz</h2><span class="tag">ElevenLabs Eleven v4 · Qwen Audio 3.1 · Fish Audio S3 Pro</span></div>
+    <div class="row c3">
+      <label>Modelo
+        <select id="m-voz">
+          <option value="eleven:eleven_v4">ElevenLabs Eleven v4 (recomendado)</option>
+          <option value="eleven:eleven_v4_turbo">ElevenLabs Eleven v4 Turbo</option>
+          <option value="qwen:qwen-audio-3.1-tts">Qwen Audio 3.1 TTS (mais barato)</option>
+          <option value="fish:fish-s3-pro">Fish Audio S3 Pro (mais barato)</option>
+          <option value="gemini:gemini-2.5-flash-preview-tts">Gemini TTS (grátis no AI Studio)</option>
+        </select>
+      </label>
+      <label>Voz
+        <select id="v-voz"></select>
+      </label>
+      <div class="act"><button class="btn primary" id="btn-voz">Gerar voz</button></div>
     </div>
-    <div class="pinned-steps" id="psteps">
-      <article class="pstep on"><span>01</span><h3>Roteiro</h3><p>A IA escreve o roteiro com base no que o seu público procura e no que os concorrentes estão fazendo.</p></article>
-      <article class="pstep"><span>02</span><h3>Voz e imagem</h3><p>Voz, imagens e cenas geradas para o vídeo, o flyer ou o post, no formato de cada rede.</p></article>
-      <article class="pstep"><span>03</span><h3>Edição</h3><p>Corte, legenda e ritmo prontos para publicar, com a identidade da sua empresa.</p></article>
-      <article class="pstep"><span>04</span><h3>Publicação</h3><p>Você recebe o material pronto e a orientação do que postar e quando.</p></article>
-    </div>
-  </div>
-</section>
+    <p class="status" id="msg-voz"></p>
+    <audio id="audio-out" controls style="display:none"></audio>
+    <div class="act" style="margin-top:10px" id="voz-dl"></div>
+  </section>
 
-<section id="destaques">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Destaques</h2>
-      <p>O que mais sai para as empresas.</p>
+  <section class="stage" id="st-img">
+    <div class="stage-head"><span class="num">03</span><h2>Imagens</h2><span class="tag">GPT Image 2.6 · Nano Banana 3 · FLUX 3.1</span></div>
+    <div class="row c2">
+      <label>Modelo
+        <select id="m-img">
+          <option value="openai:gpt-image-2.6">GPT Image 2.6 (OpenAI)</option>
+          <option value="gemini:gemini-3-pro-image">Nano Banana 3 (Gemini)</option>
+          <option value="fal:flux-3.1">FLUX 3.1 (fal.ai)</option>
+        </select>
+      </label>
+      <div class="act"><button class="btn primary" id="btn-img">Gerar imagens das cenas</button></div>
     </div>
-    <div class="feat-grid" id="feat-grid"></div>
-  </div>
-</section>
+    <p class="status" id="msg-img"></p>
+    <div class="imgs" id="imgs"></div>
+  </section>
 
-<section id="comecar">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2>Começar é simples</h2>
-      <p>Do primeiro toque ao conteúdo no ar.</p>
+  <section class="stage" id="st-efeitos">
+    <div class="stage-head"><span class="num">04</span><h2>Efeitos e animação</h2><span class="tag">Runway Gen-4.5 · Kling 4.0 · Wan 3.0 · MiniMax H3</span></div>
+    <div class="row c3">
+      <label>Modelo
+        <select id="m-efeito">
+          <option value="runway:gen-4.5">Runway Gen-4.5</option>
+          <option value="kling:kling-4.0">Kling 4.0</option>
+          <option value="wan:wan-3.0">Wan 3.0</option>
+          <option value="minimax:minimax-h3">MiniMax H3</option>
+        </select>
+      </label>
+      <label>Efeito / movimento
+        <input id="efeito-prompt" placeholder="Ex.: câmera aproximando devagar, brilho passando no aparelho">
+      </label>
+      <div class="act"><button class="btn primary" id="btn-efeito">Aplicar em todas as cenas</button></div>
     </div>
-    <ol class="steps">
-      <li><span>1</span><h3>Conte o que precisa</h3><p>Chame no WhatsApp e diga o que a sua empresa quer divulgar.</p></li>
-      <li><span>2</span><h3>A gente monta o plano</h3><p>Preço e prazo combinados antes de começar, sem surpresa.</p></li>
-      <li><span>3</span><h3>Produção com IA</h3><p>Vídeos, flyers e posts criados e revisados com você.</p></li>
-      <li><span>4</span><h3>Pronto para publicar</h3><p>Você recebe o material e o que postar em cada rede.</p></li>
-    </ol>
-  </div>
-</section>
+    <p class="status" id="msg-efeito"></p>
+    <div class="imgs" id="efeitos"></div>
+  </section>
+
+  <section class="stage" id="st-video">
+    <div class="stage-head"><span class="num">05</span><h2>Vídeo</h2><span class="tag">Gemini Omni 1.2 Flash · Kling 4.0 · Seedance 2.5 · Runway Gen-4.5</span></div>
+    <div class="row c2">
+      <label>Modelo
+        <select id="m-video">
+          <option value="gemini:gemini-omni-1.2-flash">Gemini Omni 1.2 Flash (US$ 0,10/s)</option>
+          <option value="kling:kling-4.0">Kling 4.0 (US$ 0,15/s, fala em português)</option>
+          <option value="seedance:seedance-2.5">Seedance 2.5 (US$ 0,68/s, 1080p)</option>
+          <option value="wan:wan-3.0">Wan 3.0</option>
+          <option value="minimax:minimax-h3">MiniMax H3</option>
+          <option value="runway:gen-4.5">Runway Gen-4.5 (US$ 0,12/s)</option>
+          <option value="none">Sem clipe: usar as imagens na edição</option>
+        </select>
+      </label>
+      <div class="act"><button class="btn primary" id="btn-video">Gerar clipes das cenas</button></div>
+    </div>
+    <p class="hint">O Sora foi desligado (API encerrada em 24/09/2026) e não aparece na lista. Clipes de vídeo consomem crédito por segundo.</p>
+    <p class="status" id="msg-video"></p>
+    <div class="imgs" id="clipes"></div>
+  </section>
+
+  <section class="stage" id="st-edicao">
+    <div class="stage-head"><span class="num">06</span><h2>Edição</h2><span class="tag">Shotstack · JSON2Video · Creatomate · Rendley · OpusClip</span></div>
+    <div class="row c2">
+      <label>Motor de edição
+        <select id="m-edicao">
+          <option value="local">No navegador (grátis, sem chave)</option>
+          <option value="shotstack:shotstack">Shotstack (API de render)</option>
+          <option value="json2video:json2video">JSON2Video (API de render)</option>
+          <option value="creatomate:creatomate">Creatomate (API de render)</option>
+          <option value="rendley:rendley">Rendley (agente de edição)</option>
+          <option value="opusclip:opusclip">OpusClip (agente de cortes)</option>
+        </select>
+      </label>
+      <label class="check" style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--text);margin-top:22px">
+        <input type="checkbox" id="captions" checked style="width:auto"> Legendas nas cenas
+      </label>
+    </div>
+    <p class="hint">CapCut não tem API. Shotstack, JSON2Video e Creatomate renderizam o vídeo pela API; Rendley e OpusClip editam e cortam por agente.</p>
+    <p class="status" id="msg-edicao"></p>
+  </section>
+
+  <section class="stage" id="st-juncao">
+    <div class="stage-head"><span class="num">07</span><h2>Junção final</h2><span class="tag">montagem de todas as cenas e elementos</span></div>
+    <p class="hint">Monta as cenas na ordem, com imagem, voz, efeitos e legendas, num vídeo só.</p>
+    <div class="cenas" id="scenes"></div>
+    <div class="act" style="margin-top:14px;flex-wrap:wrap">
+      <button class="btn primary" id="btn-render">Gerar vídeo final</button>
+      <button class="btn ghost" id="btn-voice-cmd">🎤 Comando por voz</button>
+      <button class="btn ghost" id="btn-reset">Limpar tudo</button>
+    </div>
+    <p class="status" id="msg-juncao"></p>
+    <video id="out" controls style="display:none"></video>
+    <div class="act" style="margin-top:10px" id="out-dl"></div>
+  </section>
+
+</main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 365" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0 H146 V227 H67 A90 90 0 0 1 0 140 Z"/><path d="M295 0 L376 94 L245 227 H65 Z"/><path d="M0 227 H365 V362 H215 Q170 332 140 297 V362 H0 Z"/></g></svg>
-
-      <p>K1 Studio · Marketing e tecnologia. Atendimento online, para todo o Brasil.</p>
-    </div>
-    <a class="btn primary" href="https://wa.me/5594981776862?text=Oi%2C%20vi%20o%20site%20da%20K1%20Studio%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  <div class="wrap">
+    <div class="brand" style="font-size:11px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 365" role="img" aria-label="K1 Studio"><g fill="#F1FF0A"><path d="M0 0 H146 V227 H67 A90 90 0 0 1 0 140 Z"/><path d="M295 0 L376 94 L245 227 H65 Z"/><path d="M0 227 H365 V362 H215 Q170 332 140 297 V362 H0 Z"/></g></svg><span>K1 Studio · painel interno</span></div>
+    <p style="margin-top:8px">Uso próprio. As chaves de API ficam salvas só neste navegador (localStorage) e são usadas direto do seu navegador nas APIs dos provedores.</p>
   </div>
 </footer>
 
+<div class="modal" id="keys-modal">
+  <div class="modal-box">
+    <h2>Chaves de API</h2>
+    <p class="hint">Este site é público (GitHub Pages), então nenhuma chave fica no código. Cole aqui: as chaves ficam guardadas só neste navegador e vão direto para o provedor. Quem abrir o site em outro aparelho não vê nada.</p>
+    <div id="keys-list"></div>
+    <div class="act" style="margin-top:14px">
+      <button class="btn primary" id="save-keys">Salvar chaves</button>
+      <button class="btn ghost" id="close-keys">Fechar</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
-  var SERV = [
-    {t:'Vídeos com IA', d:'Reels, anúncios e vídeos para redes, com roteiro, voz e edição feitos com IA.', n:'+20 IAs', tag:'Vídeos com IA · roteiro, voz e edição'},
-    {t:'Flyers e posts', d:'Artes e posts prontos para publicar, com a cara da sua empresa.', n:'+20 IAs', tag:'Flyers e posts · prontos para publicar'},
-    {t:'Concorrentes e tendências', d:'A gente vê o que os concorrentes fazem e o que está viralizando, e aponta o que publicar.', n:'+20 IAs', tag:'Concorrentes · o que está viralizando'},
-    {t:'Sites e sistemas', d:'Site, painel ou programa sob medida, feito do jeito que o seu negócio trabalha.', n:'+20 IAs', tag:'Sites e sistemas · sob medida'},
-    {t:'Servidores e e-mail', d:'Domínio, hospedagem, e-mail profissional e tudo no ar, sem dor de cabeça.', n:'+20 IAs', tag:'Servidores e e-mail · tudo no ar'},
-    {t:'Gestão financeira', d:'Caixa, contas a pagar e a receber e relatórios claros para decidir com número.', n:'+20 IAs', tag:'Gestão financeira · com número'},
-    {t:'Marketing político', d:'Redes, conteúdo e material de campanha para candidatos e mandatos.', n:'+20 IAs', tag:'Marketing político · campanha e redes'}
-  ];
-  var cat = document.getElementById('cat-grid');
-  cat.innerHTML = SERV.map(function(s,i){
-    return '<button class="cat reveal" type="button" data-i="'+i+'"><i></i><b>'+s.t+'</b><span>'+s.d+'</span></button>';
-  }).join('');
-  var feat = document.getElementById('feat-grid');
-  feat.innerHTML = SERV.slice(0,3).map(function(s,i){
-    return '<article class="feat reveal"><div class="ph">'+document.querySelector('.brand svg').outerHTML+'</div><div class="bd"><h3>'+s.t+'</h3><span class="sp">'+s.d+'</span><span class="pr">'+s.n+'</span></div></article>';
-  }).join('');
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var LS_KEYS = 'k1_keys_v1', LS_EP = 'k1_endpoints_v1';
 
-  var chips = document.querySelectorAll('#chips .chip');
-  function pick(i){
-    for (var k=0;k<chips.length;k++) chips[k].setAttribute('aria-pressed', String(k===i));
-    document.getElementById('hero-num').textContent = SERV[i].n;
-    document.getElementById('hero-tag').textContent = SERV[i].tag;
-  }
-  for (var k=0;k<chips.length;k++) chips[k].addEventListener('click', function(){ pick(parseInt(this.getAttribute('data-i'),10)); });
-  cat.addEventListener('click', function(e){
-    var b = e.target.closest('.cat'); if(!b) return;
-    var i = parseInt(b.getAttribute('data-i'),10);
-    pick(i % 4);
-    document.getElementById('top').scrollIntoView({behavior:'smooth'});
+var PROVIDERS = {
+  openai:     {name:'OpenAI (GPT-6.3 Astra, GPT Image 2.6)', hint:'sk-...', url:'https://api.openai.com/v1'},
+  anthropic:  {name:'Anthropic (Claude Opus 5.6 / Haiku 5.5)', hint:'sk-ant-...', url:'https://api.anthropic.com/v1'},
+  gemini:     {name:'Google Gemini (Gemini 4, Nano Banana 3, Omni 1.2)', hint:'AIza...', url:'https://generativelanguage.googleapis.com/v1beta'},
+  elevenlabs: {name:'ElevenLabs (Eleven v4 / v4 Turbo)', hint:'sk_...', url:'https://api.elevenlabs.io/v1'},
+  qwen:       {name:'Qwen Audio 3.1 TTS (Alibaba DashScope)', hint:'sk-...', url:''},
+  fish:       {name:'Fish Audio S3 Pro', hint:'...', url:''},
+  fal:        {name:'fal.ai (FLUX 3.1)', hint:'...', url:'https://fal.run'},
+  runway:     {name:'Runway Gen-4.5', hint:'...', url:''},
+  kling:      {name:'Kling 4.0 (Kuaishou)', hint:'...', url:''},
+  seedance:   {name:'Seedance 2.5 (ByteDance / Volcengine)', hint:'...', url:''},
+  wan:        {name:'Wan 3.0 (Alibaba)', hint:'...', url:''},
+  minimax:    {name:'MiniMax H3', hint:'...', url:''},
+  shotstack:  {name:'Shotstack (API de render)', hint:'...', url:''},
+  json2video: {name:'JSON2Video (API de render)', hint:'...', url:''},
+  creatomate: {name:'Creatomate (API de render)', hint:'...', url:''},
+  rendley:    {name:'Rendley (agente de edição)', hint:'...', url:''},
+  opusclip:   {name:'OpusClip (agente de cortes)', hint:'...', url:''}
+};
+
+var S = {
+  keys: {}, ep: {},
+  scenes: [],      // {text, prompt, dur, img, clip, efeito}
+  audio: null,     // {url, blob}
+  outUrl: null
+};
+try { S.keys = JSON.parse(localStorage.getItem(LS_KEYS) || '{}'); } catch(e){ S.keys = {}; }
+try { S.ep = JSON.parse(localStorage.getItem(LS_EP) || '{}'); } catch(e){ S.ep = {}; }
+
+function saveKeys(){ localStorage.setItem(LS_KEYS, JSON.stringify(S.keys)); localStorage.setItem(LS_EP, JSON.stringify(S.ep)); renderKeysStatus(); }
+function hasKey(p){ return !!(S.keys[p] && S.keys[p].trim()); }
+function msg(id, text, cls){ var el = $(id); el.textContent = text || ''; el.className = 'status' + (cls ? ' ' + cls : ''); }
+
+/* ---------- keys UI ---------- */
+function renderKeysStatus(){
+  var order = ['openai','anthropic','gemini','elevenlabs'];
+  $('keys-status').innerHTML = order.map(function(p){
+    return '<span class="keydot ' + (hasKey(p) ? 'on' : 'off') + '">' + p + '</span>';
+  }).join('');
+}
+function renderKeysList(){
+  var html = '';
+  Object.keys(PROVIDERS).forEach(function(p){
+    var pr = PROVIDERS[p];
+    var v = S.keys[p] || '';
+    var ep = S.ep[p] || '';
+    html += '<div class="keyrow" data-p="' + p + '">' +
+      '<b>' + pr.name + '</b>' +
+      '<div class="kh">' + (pr.url ? 'Endpoint padrão: ' + pr.url : 'Endpoint do provedor (cole a URL da API)') + '</div>' +
+      '<div class="kf"><input type="password" class="k" placeholder="' + pr.hint + '" value="' + esc(v) + '" autocomplete="off"></div>' +
+      (pr.url ? '' : '<div class="kf" style="margin-top:6px"><input type="text" class="ep" placeholder="https://api.provedor.com/v1/..." value="' + esc(ep) + '"></div>') +
+      '<div class="st ' + (v ? 'on' : 'off') + '">' + (v ? 'chave salva' : 'sem chave') + '</div>' +
+    '</div>';
   });
+  $('keys-list').innerHTML = html;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-  var els = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
-    }, {threshold:.12});
-    els.forEach(function(e){ io.observe(e); });
-  } else { els.forEach(function(e){ e.classList.add('on'); }); }
+$('open-keys').addEventListener('click', function(){ renderKeysList(); $('keys-modal').classList.add('open'); });
+$('close-keys').addEventListener('click', function(){ $('keys-modal').classList.remove('open'); });
+$('save-keys').addEventListener('click', function(){
+  document.querySelectorAll('#keys-list .keyrow').forEach(function(row){
+    var p = row.getAttribute('data-p');
+    var k = row.querySelector('.k').value.trim();
+    var e = row.querySelector('.ep');
+    if (k) S.keys[p] = k; else delete S.keys[p];
+    if (e) { if (e.value.trim()) S.ep[p] = e.value.trim(); else delete S.ep[p]; }
+  });
+  saveKeys();
+  $('keys-modal').classList.remove('open');
+  msg('msg-roteiro', 'Chaves salvas neste navegador.', 'ok');
+});
 
-  var steps = document.querySelectorAll('#psteps .pstep');
-  if ('IntersectionObserver' in window){
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); } });
-    }, {threshold:.5});
-    steps.forEach(function(e){ io2.observe(e); });
-  } else { steps.forEach(function(e){ e.classList.add('on'); }); }
+/* ---------- helpers ---------- */
+function parseModel(v){ var i = v.indexOf(':'); return {prov: v.slice(0,i), model: v.slice(i+1)}; }
+function b64ToBytes(b64){ var bin = atob(b64); var u = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); return u; }
+function pcmToWav(b64, rate){
+  var pcm = b64ToBytes(b64);
+  var buf = new ArrayBuffer(44 + pcm.length);
+  var dv = new DataView(buf);
+  function w(o,s){ for (var i=0;i<s.length;i++) dv.setUint8(o+i, s.charCodeAt(i)); }
+  w(0,'RIFF'); dv.setUint32(4, 36 + pcm.length, true); w(8,'WAVE'); w(12,'fmt ');
+  dv.setUint32(16,16,true); dv.setUint16(20,1,true); dv.setUint16(22,1,true);
+  dv.setUint32(24,rate,true); dv.setUint32(28,rate*2,true); dv.setUint16(32,2,true); dv.setUint16(34,16,true);
+  w(36,'data'); dv.setUint32(40, pcm.length, true);
+  new Uint8Array(buf,44).set(pcm);
+  return new Blob([buf], {type:'audio/wav'});
+}
+function blobToUrl(b){ return URL.createObjectURL(b); }
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
-  var cards = document.querySelectorAll('.feat, .card');
-  cards.forEach(function(c){
-    c.addEventListener('mousemove', function(ev){
-      var r = c.getBoundingClientRect();
-      var x = (ev.clientX - r.left) / r.width - .5;
-      var y = (ev.clientY - r.top) / r.height - .5;
-      c.style.transform = 'perspective(800px) rotateY(' + (x*6).toFixed(2) + 'deg) rotateX(' + (-y*6).toFixed(2) + 'deg) translateY(-4px)';
+/* ---------- API calls ---------- */
+async function callOpenAI(prompt, model, json){
+  if (!hasKey('openai')) throw new Error('Falta a chave da OpenAI. Abra "Chaves de API".');
+  var body = { model: model, messages: [{role:'user', content: prompt}] };
+  if (json) body.response_format = {type:'json_object'};
+  var r = await fetch('https://api.openai.com/v1/chat/completions', {
+    method:'POST', headers:{'content-type':'application/json','authorization':'Bearer ' + S.keys.openai},
+    body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('OpenAI: ' + (await r.text()).slice(0,300));
+  var j = await r.json();
+  return j.choices[0].message.content;
+}
+async function callAnthropic(prompt, model){
+  if (!hasKey('anthropic')) throw new Error('Falta a chave da Anthropic. Abra "Chaves de API".');
+  var r = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'content-type':'application/json','x-api-key':S.keys.anthropic,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body: JSON.stringify({ model: model, max_tokens: 3000, messages:[{role:'user', content: prompt}] })
+  });
+  if (!r.ok) throw new Error('Anthropic: ' + (await r.text()).slice(0,300));
+  var j = await r.json();
+  return (j.content || []).map(function(c){ return c.text || ''; }).join('');
+}
+async function callGemini(prompt, model, genConfig){
+  if (!hasKey('gemini')) throw new Error('Falta a chave do Gemini. Abra "Chaves de API".');
+  var body = { contents:[{parts:[{text: prompt}]}] };
+  if (genConfig) body.generationConfig = genConfig;
+  var r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(S.keys.gemini), {
+    method:'POST', headers:{'content-type':'application/json'}, body: JSON.stringify(body)
+  });
+  if (!r.ok) throw new Error('Gemini: ' + (await r.text()).slice(0,300));
+  return await r.json();
+}
+function geminiText(j){
+  var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+  return parts.map(function(p){ return p.text || ''; }).join('');
+}
+async function callCustom(prov, payload){
+  if (!hasKey(prov)) throw new Error('Falta a chave de ' + PROVIDERS[prov].name + '. Abra "Chaves de API".');
+  var url = S.ep[prov] || PROVIDERS[prov].url;
+  if (!url) throw new Error('Falta o endpoint de ' + PROVIDERS[prov].name + '. Abra "Chaves de API" e cole a URL da API.');
+  var r = await fetch(url, { method:'POST', headers:{'content-type':'application/json','authorization':'Bearer ' + S.keys[prov]}, body: JSON.stringify(payload) });
+  if (!r.ok) throw new Error(PROVIDERS[prov].name + ': ' + (await r.text()).slice(0,300));
+  return await r.json();
+}
+
+/* ---------- 01 roteiro ---------- */
+function buildPrompt(){
+  var brief = $('brief').value.trim();
+  var ig = $('ig').value.trim();
+  var dur = $('dur').value;
+  var aspect = $('aspect').value;
+  var estilo = $('estilo').value;
+  if (!brief) throw new Error('Escreva a descrição do vídeo primeiro.');
+  return 'Você é roteirista de vídeos curtos para redes sociais. Crie um roteiro em português do Brasil para um vídeo de ' + dur + ' segundos, formato ' + aspect + ', estilo ' + estilo + '.\n' +
+    'Descrição do cliente: ' + brief + '\n' +
+    (ig ? 'Link de referência do Instagram: ' + ig + '\n' : '') +
+    'Responda SOMENTE com JSON válido, sem markdown, neste formato:\n' +
+    '{"titulo":"...","cenas":[{"fala":"texto narrado da cena","imagem":"descrição visual detalhada da cena para gerar imagem","duracao":5}]}\n' +
+    'Regras: entre 3 e 8 cenas; a soma das durações deve ser ' + dur + ' segundos; cada "fala" com no máximo 2 frases; cada "imagem" descrevendo cena, enquadramento e estilo visual.';
+}
+function extractJson(txt){
+  var t = String(txt).replace(/```json/gi,'').replace(/```/g,'').trim();
+  var a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a >= 0 && b > a) t = t.slice(a, b+1);
+  return JSON.parse(t);
+}
+$('btn-roteiro').addEventListener('click', async function(){
+  var btn = this; btn.disabled = true;
+  msg('msg-roteiro', 'Gerando roteiro...');
+  try {
+    var prompt = buildPrompt();
+    var m = parseModel($('m-roteiro').value);
+    var txt;
+    if (m.prov === 'openai') txt = await callOpenAI(prompt, m.model, true);
+    else if (m.prov === 'anthropic') txt = await callAnthropic(prompt, m.model);
+    else txt = geminiText(await callGemini(prompt, m.model, {responseMimeType:'application/json'}));
+    var data = extractJson(txt);
+    S.scenes = (data.cenas || []).map(function(c){
+      return { text: c.fala || '', prompt: c.imagem || '', dur: Number(c.duracao) || 4, img: null, clip: null, efeito: null };
     });
-    c.addEventListener('mouseleave', function(){ c.style.transform = ''; });
+    if (!S.scenes.length) throw new Error('O roteiro veio sem cenas.');
+    msg('msg-roteiro', 'Roteiro pronto: ' + S.scenes.length + ' cenas. Edite à vontade.', 'ok');
+    renderRoteiro(); renderScenes();
+  } catch(e){ msg('msg-roteiro', e.message, 'err'); }
+  btn.disabled = false;
+});
+
+function renderRoteiro(){
+  var box = $('cenas-roteiro');
+  if (!S.scenes.length){ box.innerHTML = ''; return; }
+  box.innerHTML = S.scenes.map(function(s, i){
+    return '<div class="cena" data-i="' + i + '">' +
+      '<div class="thumb">' + (s.img ? '<img src="' + s.img + '">' : 'cena ' + (i+1)) + '</div>' +
+      '<div class="flds">' +
+        '<textarea class="fala" rows="2" placeholder="Fala da cena">' + esc(s.text) + '</textarea>' +
+        '<input class="prompt" placeholder="Descrição visual da cena" value="' + esc(s.prompt) + '">' +
+        '<div class="mini"><span style="font-size:11px;color:var(--muted)">Duração (s)</span><input class="dur" type="number" min="1" max="30" value="' + s.dur + '"></div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  box.querySelectorAll('.cena').forEach(function(el){
+    var i = Number(el.getAttribute('data-i'));
+    el.querySelector('.fala').addEventListener('input', function(){ S.scenes[i].text = this.value; });
+    el.querySelector('.prompt').addEventListener('input', function(){ S.scenes[i].prompt = this.value; });
+    el.querySelector('.dur').addEventListener('input', function(){ S.scenes[i].dur = Number(this.value) || 4; });
   });
+}
+
+/* ---------- 02 voz ---------- */
+var GEMINI_VOICES = ['Kore','Puck','Charon','Fenrir','Aoede','Leda','Orus','Zephyr'];
+var elevenVoicesCache = null;
+async function loadVoices(){
+  var m = parseModel($('m-voz').value);
+  var sel = $('v-voz');
+  if (m.prov === 'gemini'){
+    sel.innerHTML = GEMINI_VOICES.map(function(v){ return '<option>' + v + '</option>'; }).join('');
+    return;
+  }
+  if (m.prov === 'eleven'){
+    if (!hasKey('elevenlabs')){ sel.innerHTML = '<option value="">(cole a chave da ElevenLabs)</option>'; return; }
+    try {
+      if (!elevenVoicesCache){
+        var r = await fetch('https://api.elevenlabs.io/v1/voices', {headers:{'xi-api-key': S.keys.elevenlabs}});
+        if (!r.ok) throw new Error('ElevenLabs: ' + (await r.text()).slice(0,200));
+        var j = await r.json();
+        elevenVoicesCache = j.voices || [];
+      }
+      sel.innerHTML = elevenVoicesCache.map(function(v){ return '<option value="' + v.voice_id + '">' + esc(v.name) + '</option>'; }).join('');
+    } catch(e){ sel.innerHTML = '<option value="">(erro ao listar vozes)</option>'; msg('msg-voz', e.message, 'err'); }
+    return;
+  }
+  sel.innerHTML = '<option value="">(voz padrão do provedor)</option>';
+}
+$('m-voz').addEventListener('change', loadVoices);
+
+$('btn-voz').addEventListener('click', async function(){
+  var btn = this; btn.disabled = true;
+  msg('msg-voz', 'Gerando voz...');
+  try {
+    var texto = S.scenes.map(function(s){ return s.text; }).filter(Boolean).join(' ');
+    if (!texto) throw new Error('Gere o roteiro primeiro.');
+    var m = parseModel($('m-voz').value);
+    var blob;
+    if (m.prov === 'eleven'){
+      if (!hasKey('elevenlabs')) throw new Error('Falta a chave da ElevenLabs.');
+      var vid = $('v-voz').value;
+      if (!vid) throw new Error('Escolha uma voz.');
+      var r = await fetch('https://api.elevenlabs.io/v1/text-to-speech/' + vid + '?output_format=mp3_44100_128', {
+        method:'POST', headers:{'xi-api-key': S.keys.elevenlabs,'content-type':'application/json'},
+        body: JSON.stringify({ text: texto, model_id: m.model })
+      });
+      if (!r.ok) throw new Error('ElevenLabs: ' + (await r.text()).slice(0,200));
+      blob = await r.blob();
+    } else if (m.prov === 'gemini'){
+      var j = await callGemini(texto, m.model, { responseModalities:['AUDIO'], speechConfig:{ voiceConfig:{ prebuiltVoiceConfig:{ voiceName: $('v-voz').value || 'Kore' } } } });
+      var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+      var part = parts.find(function(p){ return p.inlineData; });
+      if (!part) throw new Error('Gemini não devolveu áudio.');
+      var mime = part.inlineData.mimeType || 'audio/L16;rate=24000';
+      var rate = Number((mime.match(/rate=(\d+)/) || [])[1] || 24000);
+      blob = pcmToWav(part.inlineData.data, rate);
+    } else {
+      var jj = await callCustom(m.prov, { model: m.model, text: texto, voice: $('v-voz').value || null });
+      var b64 = jj.audio_base64 || (jj.data && jj.data.audio_base64) || jj.audio;
+      if (!b64) throw new Error('Resposta sem áudio.');
+      blob = new Blob([b64ToBytes(b64)], {type:'audio/mpeg'});
+    }
+    if (S.audio && S.audio.url) URL.revokeObjectURL(S.audio.url);
+    S.audio = { url: blobToUrl(blob), blob: blob };
+    var a = $('audio-out'); a.src = S.audio.url; a.style.display = 'block';
+    $('voz-dl').innerHTML = '<a class="btn ghost sm" download="voz-k1.mp3" href="' + S.audio.url + '">Baixar voz</a>';
+    msg('msg-voz', 'Voz pronta.', 'ok');
+  } catch(e){ msg('msg-voz', e.message, 'err'); }
+  btn.disabled = false;
+});
+
+/* ---------- 03 imagens ---------- */
+async function genImage(prompt, prov, model){
+  if (prov === 'openai'){
+    if (!hasKey('openai')) throw new Error('Falta a chave da OpenAI.');
+    var size = $('aspect').value === '9:16' ? '1024x1536' : ($('aspect').value === '16:9' ? '1536x1024' : '1024x1024');
+    var r = await fetch('https://api.openai.com/v1/images/generations', {
+      method:'POST', headers:{'content-type':'application/json','authorization':'Bearer ' + S.keys.openai},
+      body: JSON.stringify({ model: model, prompt: prompt, size: size, n: 1 })
+    });
+    if (!r.ok) throw new Error('OpenAI: ' + (await r.text()).slice(0,200));
+    var j = await r.json();
+    var d = j.data[0];
+    return d.b64_json ? ('data:image/png;base64,' + d.b64_json) : d.url;
+  }
+  if (prov === 'gemini'){
+    var jj = await callGemini(prompt, model, { responseModalities:['TEXT','IMAGE'], imageConfig:{ aspectRatio: $('aspect').value } });
+    var parts = (jj.candidates && jj.candidates[0] && jj.candidates[0].content && jj.candidates[0].content.parts) || [];
+    var part = parts.find(function(p){ return p.inlineData; });
+    if (!part) throw new Error('Gemini não devolveu imagem.');
+    return 'data:' + part.inlineData.mimeType + ';base64,' + part.inlineData.data;
+  }
+  var jc = await callCustom(prov, { model: model, prompt: prompt, aspect_ratio: $('aspect').value });
+  var url = jc.image_url || (jc.images && jc.images[0] && jc.images[0].url) || jc.url;
+  if (!url) throw new Error('Resposta sem imagem.');
+  return url;
+}
+$('btn-img').addEventListener('click', async function(){
+  var btn = this; btn.disabled = true;
+  try {
+    if (!S.scenes.length) throw new Error('Gere o roteiro primeiro.');
+    var m = parseModel($('m-img').value);
+    for (var i=0;i<S.scenes.length;i++){
+      msg('msg-img', 'Gerando imagem ' + (i+1) + ' de ' + S.scenes.length + '...');
+      S.scenes[i].img = await genImage(S.scenes[i].prompt || S.scenes[i].text, m.prov, m.model);
+      renderImgs(); renderRoteiro(); renderScenes();
+    }
+    msg('msg-img', 'Imagens prontas.', 'ok');
+  } catch(e){ msg('msg-img', e.message, 'err'); }
+  btn.disabled = false;
+});
+function renderImgs(){
+  var box = $('imgs');
+  box.innerHTML = S.scenes.map(function(s, i){
+    if (!s.img) return '';
+    return '<figure><img src="' + s.img + '" alt="cena ' + (i+1) + '"><figcaption><span>cena ' + (i+1) + '</span><button class="btn ghost sm" data-re="' + i + '">Refazer</button></figcaption></figure>';
+  }).join('');
+  box.querySelectorAll('[data-re]').forEach(function(b){
+    b.addEventListener('click', async function(){
+      var i = Number(this.getAttribute('data-re'));
+      var m = parseModel($('m-img').value);
+      msg('msg-img', 'Refazendo cena ' + (i+1) + '...');
+      try { S.scenes[i].img = await genImage(S.scenes[i].prompt || S.scenes[i].text, m.prov, m.model); renderImgs(); renderRoteiro(); renderScenes(); msg('msg-img','Imagem refeita.','ok'); }
+      catch(e){ msg('msg-img', e.message, 'err'); }
+    });
+  });
+}
+
+/* ---------- 04 efeitos e animação ---------- */
+$('btn-efeito').addEventListener('click', async function(){
+  var btn = this; btn.disabled = true;
+  try {
+    if (!S.scenes.length) throw new Error('Gere o roteiro primeiro.');
+    var m = parseModel($('m-efeito').value);
+    var ef = $('efeito-prompt').value.trim() || 'movimento suave de câmera';
+    for (var i=0;i<S.scenes.length;i++){
+      msg('msg-efeito', 'Aplicando efeito ' + (i+1) + ' de ' + S.scenes.length + '...');
+      var j = await callCustom(m.prov, { model: m.model, prompt: (S.scenes[i].prompt || S.scenes[i].text) + '. Efeito: ' + ef, image: S.scenes[i].img || null, aspect_ratio: $('aspect').value });
+      S.scenes[i].efeito = j.video_url || j.url || (j.output && j.output[0]) || null;
+      renderEfeitos();
+    }
+    msg('msg-efeito', 'Efeitos aplicados.', 'ok');
+  } catch(e){ msg('msg-efeito', e.message, 'err'); }
+  btn.disabled = false;
+});
+function renderEfeitos(){
+  var box = $('efeitos');
+  box.innerHTML = S.scenes.map(function(s, i){
+    if (!s.efeito) return '';
+    return '<figure><video src="' + s.efeito + '" muted loop playsinline></video><figcaption><span>cena ' + (i+1) + '</span></figcaption></figure>';
+  }).join('');
+}
+
+/* ---------- 05 vídeo ---------- */
+async function genClip(prompt, prov, model){
+  if (prov === 'gemini'){
+    if (!hasKey('gemini')) throw new Error('Falta a chave do Gemini.');
+    var key = S.keys.gemini;
+    var r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':predictLongRunning?key=' + encodeURIComponent(key), {
+      method:'POST', headers:{'content-type':'application/json'},
+      body: JSON.stringify({ instances:[{ prompt: prompt }], parameters:{ aspectRatio: $('aspect').value } })
+    });
+    if (!r.ok) throw new Error('Gemini Omni: ' + (await r.text()).slice(0,300));
+    var j = await r.json();
+    var name = j.name;
+    for (var k=0;k<60;k++){
+      await sleep(5000);
+      var p = await fetch('https://generativelanguage.googleapis.com/v1beta/' + name + '?key=' + encodeURIComponent(key));
+      var pj = await p.json();
+      if (pj.done){
+        if (pj.error) throw new Error('Gemini Omni: ' + JSON.stringify(pj.error).slice(0,200));
+        var resp = pj.response || {};
+        var uri = (resp.generateVideoResponse && resp.generateVideoResponse.generatedSamples && resp.generateVideoResponse.generatedSamples[0] && resp.generateVideoResponse.generatedSamples[0].video && resp.generateVideoResponse.generatedSamples[0].video.uri) ||
+                  (resp.generatedVideos && resp.generatedVideos[0] && resp.generatedVideos[0].video && resp.generatedVideos[0].video.uri);
+        if (!uri) throw new Error('Gemini Omni não devolveu vídeo.');
+        var v = await fetch(uri + (uri.indexOf('?') >= 0 ? '&' : '?') + 'key=' + encodeURIComponent(key));
+        return blobToUrl(await v.blob());
+      }
+    }
+    throw new Error('Gemini Omni demorou demais.');
+  }
+  var jc = await callCustom(prov, { model: model, prompt: prompt, aspect_ratio: $('aspect').value, duration: 8 });
+  var url = jc.video_url || jc.url || (jc.output && jc.output[0]) || null;
+  if (!url) throw new Error('Resposta sem vídeo.');
+  return url;
+}
+$('btn-video').addEventListener('click', async function(){
+  var btn = this; btn.disabled = true;
+  try {
+    if (!S.scenes.length) throw new Error('Gere o roteiro primeiro.');
+    var m = parseModel($('m-video').value);
+    if (m.prov === 'none'){ msg('msg-video', 'Sem clipe: as imagens vão para a edição.', 'ok'); btn.disabled = false; return; }
+    for (var i=0;i<S.scenes.length;i++){
+      msg('msg-video', 'Gerando clipe ' + (i+1) + ' de ' + S.scenes.length + '...');
+      S.scenes[i].clip = await genClip(S.scenes[i].prompt || S.scenes[i].text, m.prov, m.model);
+      renderClipes();
+    }
+    msg('msg-video', 'Clipes prontos.', 'ok');
+  } catch(e){ msg('msg-video', e.message, 'err'); }
+  btn.disabled = false;
+});
+function renderClipes(){
+  var box = $('clipes');
+  box.innerHTML = S.scenes.map(function(s, i){
+    if (!s.clip) return '';
+    return '<figure><video src="' + s.clip + '" muted loop playsinline controls></video><figcaption><span>cena ' + (i+1) + '</span></figcaption></figure>';
+  }).join('');
+}
+
+/* ---------- 06 edição (motor) ---------- */
+$('m-edicao').addEventListener('change', function(){
+  var v = this.value;
+  if (v === 'local'){ msg('msg-edicao', 'Edição no navegador: monta as cenas com imagem, voz e legendas.', 'ok'); return; }
+  var m = parseModel(v);
+  msg('msg-edicao', 'Motor ' + PROVIDERS[m.prov].name + ': precisa da chave e do endpoint em "Chaves de API". A junção final usa esse motor quando configurado.');
+});
+
+/* ---------- 07 junção final ---------- */
+function renderScenes(){
+  var box = $('scenes');
+  if (!S.scenes.length){ box.innerHTML = '<p class="hint">Gere o roteiro para ver as cenas aqui.</p>'; return; }
+  box.innerHTML = S.scenes.map(function(s, i){
+    return '<div class="cena" data-i="' + i + '">' +
+      '<div class="thumb">' + (s.img ? '<img src="' + s.img + '">' : 'cena ' + (i+1)) + '</div>' +
+      '<div class="flds">' +
+        '<div style="font-size:13px">' + esc(s.text || '(sem fala)') + '</div>' +
+        '<div class="mini"><span style="font-size:11px;color:var(--muted)">Duração (s)</span><input class="dur" type="number" min="1" max="30" value="' + s.dur + '"></div>' +
+        '<div class="btns">' +
+          '<button class="btn ghost sm" data-up="' + i + '">↑</button>' +
+          '<button class="btn ghost sm" data-down="' + i + '">↓</button>' +
+          '<button class="btn ghost sm" data-del="' + i + '">Remover</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  box.querySelectorAll('.cena').forEach(function(el){
+    var i = Number(el.getAttribute('data-i'));
+    el.querySelector('.dur').addEventListener('input', function(){ S.scenes[i].dur = Number(this.value) || 4; });
+  });
+  box.querySelectorAll('[data-up]').forEach(function(b){ b.addEventListener('click', function(){ var i = Number(this.getAttribute('data-up')); if (i>0){ var t = S.scenes[i-1]; S.scenes[i-1] = S.scenes[i]; S.scenes[i] = t; renderScenes(); renderRoteiro(); } }); });
+  box.querySelectorAll('[data-down]').forEach(function(b){ b.addEventListener('click', function(){ var i = Number(this.getAttribute('data-down')); if (i < S.scenes.length-1){ var t = S.scenes[i+1]; S.scenes[i+1] = S.scenes[i]; S.scenes[i] = t; renderScenes(); renderRoteiro(); } }); });
+  box.querySelectorAll('[data-del]').forEach(function(b){ b.addEventListener('click', function(){ var i = Number(this.getAttribute('data-del')); S.scenes.splice(i,1); renderScenes(); renderRoteiro(); renderImgs(); }); });
+}
+
+function loadImg(src){
+  return new Promise(function(res, rej){
+    var im = new Image();
+    im.onload = function(){ res(im); };
+    im.onerror = function(){ rej(new Error('Não consegui carregar uma imagem.')); };
+    im.src = src;
+  });
+}
+function wrapText(ctx, text, maxW){
+  var words = String(text).split(/\s+/);
+  var lines = [], cur = '';
+  words.forEach(function(w){
+    var t = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && cur){ lines.push(cur); cur = w; } else cur = t;
+  });
+  if (cur) lines.push(cur);
+  return lines.slice(0, 4);
+}
+function drawScene(ctx, img, W, H, p, text, captions){
+  var zoom = 1 + 0.08 * p;
+  var scale = Math.max(W / img.width, H / img.height) * zoom;
+  var dw = img.width * scale, dh = img.height * scale;
+  ctx.fillStyle = '#0A0A0A'; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  if (captions && text){
+    var fs = Math.round(W * 0.045);
+    ctx.font = '700 ' + fs + 'px system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    var lines = wrapText(ctx, text, W * 0.84);
+    var lh = fs * 1.25;
+    var y = H - H * 0.07;
+    var boxH = lines.length * lh + fs * 0.5;
+    ctx.fillStyle = 'rgba(10,10,10,.72)';
+    ctx.fillRect(W * 0.05, y - boxH + fs * 0.15, W * 0.9, boxH);
+    ctx.fillStyle = '#F1FF0A';
+    lines.forEach(function(ln, i){ ctx.fillText(ln, W / 2, y - (lines.length - 1 - i) * lh); });
+  }
+}
+function audioDuration(url){
+  return new Promise(function(res){
+    var a = new Audio(); a.preload = 'metadata';
+    a.onloadedmetadata = function(){ res(isFinite(a.duration) ? a.duration : 0); };
+    a.onerror = function(){ res(0); };
+    a.src = url;
+  });
+}
+
+$('btn-render').addEventListener('click', async function(){
+  var btn = this; btn.disabled = true;
+  try {
+    var scenes = S.scenes.filter(function(s){ return s.img; });
+    if (!scenes.length) throw new Error('Gere as imagens primeiro (etapa 03).');
+    if (!window.MediaRecorder) throw new Error('Seu navegador não grava vídeo. Use o Chrome no PC.');
+    var aspect = $('aspect').value;
+    var W = aspect === '9:16' ? 720 : (aspect === '16:9' ? 1280 : 720);
+    var H = aspect === '9:16' ? 1280 : (aspect === '16:9' ? 720 : 720);
+    var canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+    var ctx = canvas.getContext('2d');
+    var stream = canvas.captureStream(30);
+    var audioEl = null, ac = null;
+    if (S.audio){
+      audioEl = new Audio(S.audio.url);
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      var src = ac.createMediaElementSource(audioEl);
+      var dest = ac.createMediaStreamDestination();
+      src.connect(dest);
+      dest.stream.getAudioTracks().forEach(function(t){ stream.addTrack(t); });
+    }
+    var mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus') ? 'video/webm;codecs=vp9,opus' : 'video/webm';
+    var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+    var chunks = [];
+    rec.ondataavailable = function(e){ if (e.data.size) chunks.push(e.data); };
+    var done = new Promise(function(res){ rec.onstop = res; });
+    var imgs = await Promise.all(scenes.map(function(s){ return loadImg(s.img); }));
+    var total = 0;
+    if (audioEl){ total = await audioDuration(S.audio.url); }
+    if (!total) total = scenes.reduce(function(a, s){ return a + (s.dur || 4); }, 0);
+    var per = total / scenes.length;
+    var captions = $('captions').checked;
+    msg('msg-juncao', 'Gravando vídeo (' + Math.round(total) + 's)...');
+    rec.start();
+    if (audioEl){ try { await ac.resume(); audioEl.currentTime = 0; await audioEl.play(); } catch(e){} }
+    var t0 = performance.now();
+    await new Promise(function(res){
+      function frame(){
+        var t = (performance.now() - t0) / 1000;
+        if (t >= total){ res(); return; }
+        var idx = Math.min(scenes.length - 1, Math.floor(t / per));
+        var local = (t - idx * per) / per;
+        drawScene(ctx, imgs[idx], W, H, local, scenes[idx].text, captions);
+        requestAnimationFrame(frame);
+      }
+      frame();
+    });
+    rec.stop();
+    await done;
+    if (audioEl){ try { audioEl.pause(); } catch(e){} }
+    var blob = new Blob(chunks, { type: 'video/webm' });
+    if (S.outUrl) URL.revokeObjectURL(S.outUrl);
+    S.outUrl = blobToUrl(blob);
+    var v = $('out'); v.src = S.outUrl; v.style.display = 'block';
+    $('out-dl').innerHTML = '<a class="btn primary sm" download="k1-video.webm" href="' + S.outUrl + '">Baixar vídeo</a>';
+    msg('msg-juncao', 'Vídeo pronto: ' + Math.round(total) + 's, ' + W + 'x' + H + '.', 'ok');
+  } catch(e){ msg('msg-juncao', e.message, 'err'); }
+  btn.disabled = false;
+});
+
+/* ---------- comando por voz ---------- */
+function applyVoiceCmd(t){
+  t = t.toLowerCase();
+  var num = (t.match(/cena\s*(\d+)/) || [])[1];
+  var n = num ? parseInt(num, 10) - 1 : -1;
+  if (/(apag|remove|tira)/.test(t) && n >= 0 && n < S.scenes.length){ S.scenes.splice(n, 1); renderScenes(); renderRoteiro(); msg('msg-juncao', 'Cena ' + (n+1) + ' removida.', 'ok'); return; }
+  if (/(move|muda|troca)/.test(t) && n >= 0 && n < S.scenes.length){
+    var m = (t.match(/para\s*(?:a\s*)?(?:cena\s*)?(\d+)/) || [])[1];
+    if (m){ var to = Math.max(0, Math.min(S.scenes.length - 1, parseInt(m, 10) - 1)); var it = S.scenes.splice(n, 1)[0]; S.scenes.splice(to, 0, it); renderScenes(); renderRoteiro(); msg('msg-juncao', 'Cena ' + (n+1) + ' movida para ' + (to+1) + '.', 'ok'); return; }
+  }
+  if (/aumenta/.test(t) && n >= 0 && n < S.scenes.length){ S.scenes[n].dur = (S.scenes[n].dur || 4) + 1; renderScenes(); msg('msg-juncao', 'Cena ' + (n+1) + ' agora tem ' + S.scenes[n].dur + 's.', 'ok'); return; }
+  if (/diminui/.test(t) && n >= 0 && n < S.scenes.length){ S.scenes[n].dur = Math.max(1, (S.scenes[n].dur || 4) - 1); renderScenes(); msg('msg-juncao', 'Cena ' + (n+1) + ' agora tem ' + S.scenes[n].dur + 's.', 'ok'); return; }
+  if (/legenda/.test(t)){ var cb = $('captions'); cb.checked = !cb.checked; msg('msg-juncao', 'Legendas ' + (cb.checked ? 'ligadas' : 'desligadas') + '.', 'ok'); return; }
+  msg('msg-juncao', 'Não entendi: "' + t + '". Tente "apaga cena 2", "move cena 3 para 1", "aumenta cena 1".', 'err');
+}
+$('btn-voice-cmd').addEventListener('click', function(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR){ msg('msg-juncao', 'Seu navegador não tem reconhecimento de voz. Use o Chrome.', 'err'); return; }
+  var r = new SR(); r.lang = 'pt-BR'; r.interimResults = false; r.maxAlternatives = 1;
+  msg('msg-juncao', 'Ouvindo... fale o comando.');
+  r.onresult = function(e){ applyVoiceCmd(e.results[0][0].transcript); };
+  r.onerror = function(e){ msg('msg-juncao', 'Erro no microfone: ' + e.error, 'err'); };
+  r.start();
+});
+
+$('btn-reset').addEventListener('click', function(){
+  if (!confirm('Limpar roteiro, imagens, voz e vídeo?')) return;
+  S.scenes = []; S.audio = null;
+  if (S.outUrl) URL.revokeObjectURL(S.outUrl);
+  S.outUrl = null;
+  $('audio-out').style.display = 'none'; $('voz-dl').innerHTML = '';
+  $('out').style.display = 'none'; $('out-dl').innerHTML = '';
+  renderRoteiro(); renderImgs(); renderEfeitos(); renderClipes(); renderScenes();
+  msg('msg-juncao', 'Tudo limpo.', 'ok');
+});
+
+/* ---------- init ---------- */
+renderKeysStatus();
+loadVoices();
+renderScenes();
 })();
 </script>
 </body>
