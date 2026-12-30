@@ -280,7 +280,7 @@ audio{width:100%;margin-top:4px}
 <div class="modal" id="keys-modal">
   <div class="modal-box">
     <h2>Chaves de API</h2>
-    <p class="hint">Este site é público (GitHub Pages), então nenhuma chave fica no código. Cole aqui: as chaves ficam guardadas só neste navegador e vão direto para o provedor. Quem abrir o site em outro aparelho não vê nada.</p>
+    <p class="hint">Este site é público (GitHub Pages), então nenhuma chave fica no código. Cole aqui: as chaves ficam guardadas só neste navegador e vão direto para o provedor. Fish Audio, MiniMax e Shotstack passam pelo proxy K1 (Cloudflare Worker), que guarda as chaves no servidor: basta a senha do proxy. Quem abrir o site em outro aparelho não vê nada.</p>
     <div id="keys-list"></div>
     <div class="act" style="margin-top:14px">
       <button class="btn primary" id="save-keys">Salvar chaves</button>
@@ -293,7 +293,9 @@ audio{width:100%;margin-top:4px}
 (function(){
 'use strict';
 var $ = function(id){ return document.getElementById(id); };
-var LS_KEYS = 'k1_keys_v1', LS_EP = 'k1_endpoints_v1', LS_THEME = 'k1_theme';
+var LS_KEYS = 'k1_keys_v1', LS_EP = 'k1_endpoints_v1', LS_THEME = 'k1_theme', LS_PROXY = 'k1_proxy_v1';
+var PROXY_URL = 'https://k1studio-proxy.kaykalbertto.workers.dev';
+var PROXY_PROVS = { fish:'fish', minimax:'minimax', shotstack:'shotstack' };
 
 var PROVIDERS = {
   openai:     {name:'OpenAI (GPT-6.3 Astra, GPT Image 2.6)', hint:'sk-...', url:'https://api.openai.com/v1'},
@@ -324,13 +326,14 @@ var DEFAULTS = {
 };
 
 var S = {
-  keys: {}, ep: {}, theme: 'light',
+  keys: {}, ep: {}, proxyKey: '', theme: 'light',
   scenes: [], audio: null, outUrl: null,
   attachments: [], aspect: '9:16', dur: 30, estilo: 'Reels dinâmico', ig: '', captions: true,
   running: false
 };
 try { S.keys = JSON.parse(localStorage.getItem(LS_KEYS) || '{}'); } catch(e){ S.keys = {}; }
 try { S.ep = JSON.parse(localStorage.getItem(LS_EP) || '{}'); } catch(e){ S.ep = {}; }
+try { S.proxyKey = localStorage.getItem(LS_PROXY) || ''; } catch(e){ S.proxyKey = ''; }
 try { S.theme = localStorage.getItem(LS_THEME) || 'light'; } catch(e){ S.theme = 'light'; }
 
 /* ---------- tema ---------- */
@@ -347,11 +350,18 @@ $('theme-toggle').addEventListener('click', function(){ applyTheme(S.theme === '
 function saveKeys(){ localStorage.setItem(LS_KEYS, JSON.stringify(S.keys)); localStorage.setItem(LS_EP, JSON.stringify(S.ep)); }
 function hasKey(p){ return !!(S.keys[p] && S.keys[p].trim()); }
 function provKey(p){ return p === 'eleven' ? 'elevenlabs' : p; }
-function hasProv(p){ return hasKey(provKey(p)); }
+function hasProxy(){ return !!(S.proxyKey && S.proxyKey.trim()); }
+function hasProv(p){ if (PROXY_PROVS[p]) return hasProxy(); return hasKey(provKey(p)); }
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 function renderKeysList(){
   var html = '';
+  html += '<div class="keyrow" data-p="__proxy">' +
+    '<b>Proxy K1 (Cloudflare Worker)</b>' +
+    '<div class="kh">Senha de acesso do proxy (x-k1-key). Com ela, Fish Audio, MiniMax e Shotstack usam as chaves guardadas no Worker, sem colar chave aqui.</div>' +
+    '<div class="kf"><input type="password" class="k" placeholder="senha do proxy" value="' + esc(S.proxyKey || '') + '" autocomplete="off"></div>' +
+    '<div class="st ' + (hasProxy() ? 'on' : 'off') + '">' + (hasProxy() ? 'proxy ativo' : 'sem senha do proxy') + '</div>' +
+  '</div>';
   Object.keys(PROVIDERS).forEach(function(p){
     var pr = PROVIDERS[p];
     var v = S.keys[p] || '';
@@ -373,6 +383,7 @@ $('save-keys').addEventListener('click', function(){
     var p = row.getAttribute('data-p');
     var k = row.querySelector('.k').value.trim();
     var e = row.querySelector('.ep');
+    if (p === '__proxy'){ S.proxyKey = k; try { localStorage.setItem(LS_PROXY, k); } catch(err){} return; }
     if (k) S.keys[p] = k; else delete S.keys[p];
     if (e) { if (e.value.trim()) S.ep[p] = e.value.trim(); else delete S.ep[p]; }
   });
@@ -449,7 +460,15 @@ function geminiText(j){
   var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
   return parts.map(function(p){ return p.text || ''; }).join('');
 }
-async function callCustom(prov, payload){
+async async function callProxy(route, payload){
+  if (!hasProxy()) throw new Error('Falta a senha do proxy K1. Abra "Chaves de API".');
+  var r = await fetch(PROXY_URL + '/' + route, { method:'POST', headers:{'content-type':'application/json','x-k1-key': S.proxyKey.trim()}, body: JSON.stringify(payload || {}) });
+  var j = null; try { j = await r.json(); } catch(e){}
+  if (!r.ok) throw new Error((j && j.error) || ('Proxy K1: ' + r.status));
+  return j || {};
+}
+function callCustom(prov, payload){
+  if (PROXY_PROVS[prov]) return callProxy(PROXY_PROVS[prov], payload);
   if (!hasKey(prov)) throw new Error('Falta a chave de ' + PROVIDERS[prov].name + '. Abra "Chaves de API".');
   var url = S.ep[prov] || PROVIDERS[prov].url;
   if (!url) throw new Error('Falta o endpoint de ' + PROVIDERS[prov].name + '. Abra "Chaves de API" e cole a URL da API.');
