@@ -372,7 +372,7 @@ function renderKeysList(){
   html += '<div class="keyrow" data-p="__proxy">' +
     '<b>Proxy K1 (Cloudflare Worker)</b>' +
     '<div class="kh">Senha de acesso do proxy (x-k1-key). Com ela, Fish Audio, MiniMax e Shotstack usam as chaves guardadas no Worker, sem colar chave aqui.</div>' +
-    '<div class="kf"><input type="text" class="k" placeholder="senha do proxy" value="' + esc(S.proxyKey || '') + '" autocomplete="off"></div>' +
+    '<div class="kf"><input type="password" class="k" placeholder="senha do proxy" value="' + esc(S.proxyKey || '') + '" autocomplete="off"></div>' +
     '<div class="st ' + (hasProxy() ? 'on' : 'off') + '">' + (hasProxy() ? 'proxy ativo' : 'sem senha do proxy') + '</div>' +
   '</div>';
   Object.keys(PROVIDERS).forEach(function(p){
