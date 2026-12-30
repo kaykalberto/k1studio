@@ -473,7 +473,7 @@ function geminiText(j){
   var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
   return parts.map(function(p){ return p.text || ''; }).join('');
 }
-async async function callProxy(route, payload){
+async function callProxy(route, payload){
   if (!hasProxy()) throw new Error('Falta a senha do proxy K1. Abra "Chaves de API".');
   var r = await fetch(PROXY_URL + '/' + route, { method:'POST', headers:{'content-type':'application/json','x-k1-key': S.proxyKey.trim()}, body: JSON.stringify(payload || {}) });
   var j = null; try { j = await r.json(); } catch(e){}
