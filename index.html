@@ -349,27 +349,60 @@ try { S.ep = JSON.parse(localStorage.getItem(LS_EP) || '{}'); } catch(e){ S.ep =
 try { S.proxyKey = localStorage.getItem(LS_PROXY) || ''; } catch(e){ S.proxyKey = ''; }
 try { S.theme = localStorage.getItem(LS_THEME) || 'light'; } catch(e){ S.theme = 'light'; }
 
-/* ---------- chave do proxy pela URL: #k=<chave> ou ?k=<chave> ---------- */
+/* ---------- chaves pela URL: #k=<senha do proxy> e #chave=<prov>:<chave> (ou ?k= / ?chave=) ---------- */
 (function(){
-  var k = '', fromHash = false;
-  try {
-    var m = (location.hash || '').match(/(?:^#|&)k=([^&]+)/);
-    if (m) { k = decodeURIComponent(m[1]); fromHash = true; }
-    else {
-      var q = new URLSearchParams(location.search).get('k');
-      if (q) k = q;
-    }
-  } catch(e){}
-  k = (k || '').trim();
-  if (!k) return;
-  S.proxyKey = k;
-  try { localStorage.setItem(LS_PROXY, k); } catch(e){}
+  var hash = (location.hash || '').replace(/^#/, '');
+  var hk = '', hchaves = [];
+  hash.split('&').forEach(function(pair){
+    if (!pair) return;
+    var i = pair.indexOf('=');
+    if (i < 0) return;
+    var name = '', val = '';
+    try { name = decodeURIComponent(pair.slice(0, i)); val = decodeURIComponent(pair.slice(i + 1)); } catch(e){ return; }
+    if (name === 'k') hk = val;
+    else if (name === 'chave' || name === 'chaves') hchaves.push(val);
+  });
+  var sp = null;
+  try { sp = new URLSearchParams(location.search); } catch(e){}
+  var proxy = (hk || (sp ? sp.get('k') : '') || '').trim();
+  var chaves = hchaves.slice();
+  if (sp) {
+    sp.getAll('chave').forEach(function(v){ chaves.push(v); });
+    sp.getAll('chaves').forEach(function(v){ chaves.push(v); });
+  }
+  var changed = false;
+  if (proxy) {
+    S.proxyKey = proxy;
+    try { localStorage.setItem(LS_PROXY, proxy); } catch(e){}
+    changed = true;
+  }
+  var added = [];
+  chaves.forEach(function(item){
+    String(item).split(',').forEach(function(part){
+      part = part.trim();
+      if (!part) return;
+      var i = part.indexOf(':');
+      if (i < 0) return;
+      var prov = part.slice(0, i).trim().toLowerCase();
+      var val = part.slice(i + 1).trim();
+      if (!val) return;
+      if (prov === 'eleven') prov = 'elevenlabs';
+      if (!PROVIDERS[prov]) return;
+      S.keys[prov] = val;
+      added.push(prov);
+    });
+  });
+  if (added.length) {
+    try { localStorage.setItem(LS_KEYS, JSON.stringify(S.keys)); } catch(e){}
+    changed = true;
+  }
+  if (!changed) return;
   try {
     var clean = location.pathname;
-    if (!fromHash) {
-      var sp = new URLSearchParams(location.search);
-      sp.delete('k');
-      var qs = sp.toString();
+    if (sp) {
+      var q2 = new URLSearchParams(location.search);
+      q2.delete('k'); q2.delete('chave'); q2.delete('chaves');
+      var qs = q2.toString();
       if (qs) clean += '?' + qs;
     }
     history.replaceState(null, '', clean);
