@@ -349,6 +349,33 @@ try { S.ep = JSON.parse(localStorage.getItem(LS_EP) || '{}'); } catch(e){ S.ep =
 try { S.proxyKey = localStorage.getItem(LS_PROXY) || ''; } catch(e){ S.proxyKey = ''; }
 try { S.theme = localStorage.getItem(LS_THEME) || 'light'; } catch(e){ S.theme = 'light'; }
 
+/* ---------- chave do proxy pela URL: #k=<chave> ou ?k=<chave> ---------- */
+(function(){
+  var k = '', fromHash = false;
+  try {
+    var m = (location.hash || '').match(/(?:^#|&)k=([^&]+)/);
+    if (m) { k = decodeURIComponent(m[1]); fromHash = true; }
+    else {
+      var q = new URLSearchParams(location.search).get('k');
+      if (q) k = q;
+    }
+  } catch(e){}
+  k = (k || '').trim();
+  if (!k) return;
+  S.proxyKey = k;
+  try { localStorage.setItem(LS_PROXY, k); } catch(e){}
+  try {
+    var clean = location.pathname;
+    if (!fromHash) {
+      var sp = new URLSearchParams(location.search);
+      sp.delete('k');
+      var qs = sp.toString();
+      if (qs) clean += '?' + qs;
+    }
+    history.replaceState(null, '', clean);
+  } catch(e){}
+})();
+
 /* ---------- tema ---------- */
 function applyTheme(t){
   S.theme = t;
