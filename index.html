@@ -408,7 +408,7 @@ function modelFor(kind){
     if (p === 'none') return p;
     if (hasProv(p.split(':')[0])) return p;
   }
-  return prefs[prefs.length - 1] || 'none';
+  return null;
 }
 
 /* ---------- API calls ---------- */
@@ -710,7 +710,9 @@ function setNote(id, text, isErr){
 
 async function runRoteiro(){
   var prompt = buildPrompt();
-  var m = parseModel(modelFor('roteiro'));
+  var mr = modelFor('roteiro');
+  if (!mr) throw new Error('Nenhuma chave de API salva. Abra "Chaves de API" e cole pelo menos uma (OpenAI, Anthropic ou Gemini).');
+  var m = parseModel(mr);
   var txt;
   if (m.prov === 'openai') txt = await callOpenAI(prompt, m.model, true);
   else if (m.prov === 'anthropic') txt = await callAnthropic(prompt, m.model);
@@ -774,7 +776,8 @@ function renderImgs(){
   }).join('') + '</div>');
 }
 async function runImagens(){
-  var m = parseModel(modelFor('img'));
+  var mi = modelFor('img');
+  var m = mi ? parseModel(mi) : {prov:'none', model:''};
   var attImgs = S.attachments.filter(function(a){ return a.dataUrl && /^image\//.test(a.type); });
   var ref = attImgs[0] || null;
   if (!hasProv(m.prov)){
@@ -800,7 +803,8 @@ function renderEfeitos(){
   }).join('') + '</div>');
 }
 async function runEfeitos(){
-  var m = parseModel(modelFor('efeito'));
+  var me = modelFor('efeito');
+  var m = me ? parseModel(me) : {prov:'none', model:''};
   if (!hasProv(m.prov)) return { skipped:true, note:'Sem chave de efeitos: seguindo com as imagens.' };
   var ef = 'movimento suave de câmera';
   for (var i=0;i<S.scenes.length;i++){
