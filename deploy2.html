@@ -1,0 +1,31 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>deploy2</title></head>
+<body>
+<pre id="out">aguardando...</pre>
+<script>
+const out = document.getElementById('out');
+const log = (s) => { out.textContent += '\n' + s; };
+const token = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+const target = 'https://api.cloudflare.com/client/v4/accounts/21216f0c6b6e4d2f85aa398fdfc9e570/workers/scripts/k1studio-proxy';
+(async () => {
+  out.textContent = 'inicio';
+  try {
+    const r = await fetch('https://api.cloudflare.com/client/v4/user/tokens/verify', { headers: { 'Authorization': 'Bearer ' + token } });
+    log('verify HTTP ' + r.status + ' ' + (await r.text()).slice(0, 200));
+  } catch (e) { log('verify ERRO ' + e); }
+  let src = '';
+  try { src = await (await fetch('worker.js')).text(); log('worker.js ' + src.length + ' chars'); } catch (e) { log('worker.js ERRO ' + e); }
+  const fd = new FormData();
+  fd.append('metadata', JSON.stringify({ main_module: 'worker.js', keep_bindings: ['secret_text', 'plain_text'] }));
+  fd.append('worker.js', new Blob([src], { type: 'application/javascript' }), 'worker.js');
+  try {
+    const r = await fetch(target, { method: 'PUT', headers: { 'Authorization': 'Bearer ' + token }, body: fd });
+    log('PUT direto HTTP ' + r.status + ' ' + (await r.text()).slice(0, 500));
+  } catch (e) { log('PUT direto ERRO ' + e); }
+  try {
+    const r = await fetch('https://corsproxy.io/?url=' + encodeURIComponent(target), { method: 'PUT', headers: { 'Authorization': 'Bearer ' + token }, body: fd });
+    log('PUT corsproxy HTTP ' + r.status + ' ' + (await r.text()).slice(0, 500));
+  } catch (e) { log('PUT corsproxy ERRO ' + e); }
+})();
+</script>
+</body></html>
